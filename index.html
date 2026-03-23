@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Power South Sudan | Elite Renewable Energy Solutions</title>
+    <meta name="description" content="Leading solar energy provider in Juba, South Sudan. Excellence in sustainable power and technical engineering.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // Emerald Green
+                        secondary: '#0f172a', // Deep Navy Charcoal
+                        accent: '#34d399', // Bright Mint
+                        surface: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image: radial-gradient(at 0% 0%, hsla(160, 84%, 39%, 0.15) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(210, 64%, 33%, 0.15) 0, transparent 50%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating { animation: float 6s ease-in-out infinite; }
+
+        .whatsapp-pulse {
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-secondary antialiased overflow-x-hidden">
+
+    <!-- PRELOADER -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-secondary flex items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+            <p class="mt-4 text-white font-bold tracking-[0.3em] animate-pulse uppercase">Green Power</p>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-transform">
+                    <i data-lucide="sun" class="text-white w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter text-white uppercase leading-none" id="nav-logo">GREEN<span class="text-primary">POWER</span></span>
+                    <span class="text-[10px] font-bold text-white/50 tracking-widest uppercase">South Sudan</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10 text-sm font-bold uppercase tracking-widest text-white/80">
+                <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                <a href="#services" class="hover:text-primary transition-colors">Solutions</a>
+                <a href="#about" class="hover:text-primary transition-colors">Vision</a>
+                <a href="#contact" class="px-6 py-3 bg-primary text-white rounded-full hover:bg-emerald-600 transition-all transform hover:scale-105 shadow-xl shadow-primary/20">Inquiry</a>
+            </div>
+
+            <button class="md:hidden text-white" id="menu-btn">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-secondary/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-2xl text-white font-bold transition-transform duration-500 translate-x-full">
+        <button id="close-menu" class="absolute top-10 right-10 text-white"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="#home" class="mob-link">Home</a>
+        <a href="#services" class="mob-link">Solutions</a>
+        <a href="#about" class="mob-link">Vision</a>
+        <a href="#contact" class="mob-link bg-primary px-8 py-3 rounded-full">Contact Us</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-secondary hero-mesh">
+        <div class="container mx-auto px-6 lg:px-16 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1200">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/10 text-primary text-xs font-bold uppercase tracking-widest mb-8">
+                    <span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+                    Now Serving Juba 24/7
+                </div>
+                <h1 class="text-5xl lg:text-8xl font-extrabold text-white leading-[1.1] mb-8">
+                    Powering a <span class="text-gradient">Smarter</span> South Sudan.
+                </h1>
+                <p class="text-lg text-slate-400 mb-10 max-w-lg leading-relaxed">
+                    Green Power delivers high-precision solar energy hardware and technical engineering. We transform the African sun into your most reliable asset.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#contact" class="px-10 py-5 bg-primary text-white font-bold rounded-2xl shadow-2xl shadow-primary/30 hover:bg-emerald-600 transition-all transform hover:-translate-y-1">
+                        Request Quote
+                    </a>
+                    <div class="flex items-center gap-4 px-6 py-5 glass rounded-2xl border border-white/5">
+                        <i data-lucide="shield-check" class="text-primary w-8 h-8"></i>
+                        <span class="text-white text-sm font-medium">Certified Support <br>Airport Rd, Juba</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block" data-aos="zoom-in" data-aos-duration="1500">
+                <div class="floating relative z-10">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1000" 
+                         alt="Solar Panel Innovation" 
+                         class="rounded-[3rem] shadow-2xl border-8 border-white/5 object-cover h-[550px] w-full">
+                    
+                    <div class="absolute -bottom-10 -left-10 glass-dark p-8 rounded-[2rem] shadow-2xl border border-white/10">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
+                                <i data-lucide="zap" class="w-7 h-7"></i>
+                            </div>
+                            <h4 class="text-white font-bold text-2xl">High Yield</h4>
+                        </div>
+                        <p class="text-slate-400 text-sm">Industrial-grade systems <br>with 25-year warranty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="py-24 bg-white border-y border-slate-100">
+        <div class="container mx-auto px-6 lg:px-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div data-aos="fade-up">
+                    <h3 class="text-5xl font-black text-secondary mb-2 counter" data-target="450">0</h3>
+                    <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Installs Completed</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-5xl font-black text-secondary mb-2 counter" data-target="12">0</h3>
+                    <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">States Covered</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-5xl font-black text-secondary mb-2 counter" data-target="1500">0</h3>
+                    <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">MegaWatts Generated</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-5xl font-black text-secondary mb-2">24/7</h3>
+                    <p class="text-slate-400 font-bold uppercase tracking-widest text-xs">Technical Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-32 bg-surface">
+        <div class="container mx-auto px-6 lg:px-16 text-center mb-24">
+            <h2 class="text-primary font-bold uppercase tracking-[0.3em] text-sm mb-4">Core Ecosystem</h2>
+            <h3 class="text-4xl lg:text-5xl font-extrabold text-secondary leading-tight">Advanced Energy Solutions</h3>
+        </div>
+
+        <div class="container mx-auto px-6 lg:px-16 grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="group p-10 bg-white rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3" data-aos="fade-up">
+                <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                    <i data-lucide="home" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Residential Solar</h4>
+                <p class="text-slate-500 leading-relaxed mb-8">Premium off-grid and hybrid systems designed for the modern Juba household.</p>
+                <div class="h-1 w-12 bg-primary rounded-full group-hover:w-full transition-all duration-500"></div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group p-10 bg-white rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                    <i data-lucide="factory" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Commercial Grids</h4>
+                <p class="text-slate-500 leading-relaxed mb-8">Scaleable energy infrastructure for factories, hospitals, and NGO headquarters.</p>
+                <div class="h-1 w-12 bg-primary rounded-full group-hover:w-full transition-all duration-500"></div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group p-10 bg-white rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                    <i data-lucide="wrench" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-4">Maintenance</h4>
+                <p class="text-slate-500 leading-relaxed mb-8">24/7 technical monitoring and on-site maintenance across the Republic of South Sudan.</p>
+                <div class="h-1 w-12 bg-primary rounded-full group-hover:w-full transition-all duration-500"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-32 bg-white relative">
+        <div class="container mx-auto px-6 lg:px-16">
+            <div class="bg-secondary rounded-[3rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-white/5">
+                <div class="lg:w-2/5 p-12 lg:p-20 text-white relative flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-4xl font-extrabold mb-8 leading-tight">Switch to <br><span class="text-primary">Sustainable Power.</span></h3>
+                        <p class="text-slate-400 mb-12">Visit our flagship office on Airport Road or connect with a technical consultant online.</p>
+                        
+                        <div class="space-y-10">
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-14 h-14 glass rounded-2xl flex items-center justify-center group-hover:bg-primary transition-all">
+                                    <i data-lucide="map-pin" class="text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Corporate HQ</p>
+                                    <p class="font-medium">Airport Rd, Juba, South Sudan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-14 h-14 glass rounded-2xl flex items-center justify-center group-hover:bg-primary transition-all">
+                                    <i data-lucide="phone" class="text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Direct Call</p>
+                                    <p class="text-xl font-bold">+211 925 638 279</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-20 pt-12 border-t border-white/5">
+                        <p class="text-sm font-bold text-slate-400 uppercase tracking-widest">Store Status</p>
+                        <p class="text-lg text-primary font-bold">Open 24/7</p>
+                    </div>
+                </div>
+
+                <div class="lg:w-3/5 p-12 lg:p-20 bg-surface">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-black uppercase text-slate-400">Full Name</label>
+                                <input type="text" class="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-sm" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-black uppercase text-slate-400">Email Address</label>
+                                <input type="email" class="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-sm" placeholder="john@company.com">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase text-slate-400">System Requirement</label>
+                            <select class="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-sm appearance-none">
+                                <option>Home Installation</option>
+                                <option>Business Grid</option>
+                                <option>Technical Maintenance</option>
+                                <option>Consulting Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black uppercase text-slate-400">Briefing Message</label>
+                            <textarea rows="4" class="w-full px-5 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-sm" placeholder="Tell us about your energy needs..."></textarea>
+                        </div>
+                        <button class="w-full py-5 bg-secondary text-white font-bold rounded-2xl shadow-xl hover:bg-primary transition-all transform hover:-translate-y-1 uppercase tracking-widest text-sm">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-secondary text-white py-20 border-t border-white/5">
+        <div class="container mx-auto px-6 lg:px-16 grid md:grid-cols-4 gap-12 mb-20 border-b border-white/5 pb-20">
+            <div class="col-span-2">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                        <i data-lucide="sun" class="text-white w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-black uppercase tracking-tighter">Green Power</span>
+                </div>
+                <p class="text-slate-400 max-w-sm leading-relaxed italic">"Lighting Africa with Sustainable Vision."</p>
+                <p class="text-slate-500 mt-4 max-w-sm">South Sudan's leading partner in renewable energy transformation. Certified excellence in Juba and beyond.</p>
+            </div>
+            <div>
+                <h5 class="font-bold text-lg mb-8 text-white">Solutions</h5>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#services" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">Solar Panels</a></li>
+                    <li><a href="#services" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">Power Backup</a></li>
+                    <li><a href="#services" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">Smart Pumps</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-lg mb-8 text-white">Quick Links</h5>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#about" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">About Our Vision</a></li>
+                    <li><a href="#contact" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">Get Technical Quote</a></li>
+                    <li><a href="#" class="hover:text-primary transition-all underline decoration-transparent hover:decoration-primary underline-offset-4">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 lg:px-16 text-center text-slate-600 text-xs pt-10">
+            &copy; 2024 Green Power South Sudan. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/211925638279" target="_blank" class="fixed bottom-8 right-8 z-[100] group">
+        <div class="absolute right-0 bottom-full mb-4 px-4 py-2 bg-white rounded-xl shadow-2xl text-secondary text-[10px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+            Chat with Energy Specialist
+        </div>
+        <div class="w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white text-3xl shadow-2xl whatsapp-pulse hover:scale-110 transition-all duration-300">
+            <i data-lucide="message-circle"></i>
+        </div>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Init AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            mirror: false
+        });
+
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => { loader.style.display = 'none'; }, 600);
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobLinks = document.querySelectorAll('.mob-link');
+
+        menuBtn.onclick = () => mobileMenu.classList.remove('translate-x-full');
+        closeMenuBtn.onclick = () => mobileMenu.classList.add('translate-x-full');
+        mobLinks.forEach(link => link.onclick = () => mobileMenu.classList.add('translate-x-full'));
+
+        // Navbar Scroll effect
+        const nav = document.getElementById('navbar');
+        const logo = document.getElementById('nav-logo');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('glass', 'py-4', 'shadow-2xl');
+                nav.classList.remove('py-6');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-secondary');
+            } else {
+                nav.classList.remove('glass', 'py-4', 'shadow-2xl');
+                nav.classList.add('py-6');
+                logo.classList.add('text-white');
+                logo.classList.remove('text-secondary');
+            }
+        });
+
+        // Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target.toLocaleString() + '+';
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                startCounters();
+                observer.unobserve(entries[0].target);
+            }
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.counter'));
+    </script>
+</body>
+</html>
